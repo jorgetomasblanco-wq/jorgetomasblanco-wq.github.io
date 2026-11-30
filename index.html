@@ -3021,8 +3021,15 @@ footer .pie-explora a:hover{ color:var(--gold-hi,var(--gold-hi)); }
     if(typeof DEEP==='undefined' || !DEEP[k]) return null;
     var d=DEEP[k], slug=k.split('::')[0];
     if(!_fotoVarCache[slug]) _fotoVarCache[slug]=repartoFotos(slug);
-    return _fotoVarCache[slug][k] || (d.bandphoto && d.bandphoto.src ? d.bandphoto : null);
+    var r=_fotoVarCache[slug][k]; if(r) return r;
+    return (d.bandphoto && d.bandphoto.src && !_fotoEnExtra(k, d.bandphoto.src)) ? d.bandphoto : null;
   }
+  /* 30/11/2026 (Jorge, Reckless): la foto de «La banda» no puede repetir una de las
+     `fotos_extra` del mismo disco. Se compara por nombre de archivo, sin el ?width. */
+  function _nomFoto(u){ var s=String(u||'').split('?')[0].split('/').pop();
+    try{ s=decodeURIComponent(s); }catch(e){} return s.replace(/ /g,'_').toLowerCase(); }
+  function _fotoEnExtra(kk, src){ var fx=(DEEP[kk] && DEEP[kk].fotos_extra) || [], f=_nomFoto(src);
+    return fx.some(function(x){ return x && _nomFoto(x.url||x.src)===f; }); }
   function repartoFotos(slug){
     var pool=[], visto={}, usos={}, ks=[], out={};
     /* año de la foto = el mayor año de la PRIMERA frase del pie ("su marido desde 1999 ... en 2016" -> 2016) */
@@ -3041,7 +3048,7 @@ footer .pie-explora a:hover{ color:var(--gold-hi,var(--gold-hi)); }
     if(!pool.length) return out;
     /* las que ya son unicas se respetan y salen de la reserva */
     var fijas={};
-    ks.forEach(function(kk){ var bp=DEEP[kk].bandphoto; if(bp && bp.src && usos[bp.src]===1){ out[kk]=bp; fijas[bp.src]=1; } });
+    ks.forEach(function(kk){ var bp=DEEP[kk].bandphoto; if(bp && bp.src && usos[bp.src]===1 && !_fotoEnExtra(kk, bp.src)){ out[kk]=bp; fijas[bp.src]=1; } });
     var libres=pool.filter(function(p){ return !fijas[p.src]; });
     if(!libres.length) libres=pool;
     var resto=ks.filter(function(kk){ return !out[kk]; });
@@ -3052,7 +3059,16 @@ footer .pie-explora a:hover{ color:var(--gold-hi,var(--gold-hi)); }
       var ya=a.p.y||9999, yc=c.p.y||9999; return ya-yc || a.i-c.i; }).map(function(x){ return x.p; });
     var N=resto.length, P=libres.length;
     resto.forEach(function(kk,i){
-      var p=libres[N<=P ? Math.round(N>1 ? i*(P-1)/(N-1) : 0) : Math.floor(i*P/N)];
+      var j=N<=P ? Math.round(N>1 ? i*(P-1)/(N-1) : 0) : Math.floor(i*P/N), p=libres[j];
+      /* si la que toca ya va en sus fotos_extra, la mas cercana en el tiempo que no vaya */
+      if(_fotoEnExtra(kk, p.src)){
+        p=null;
+        for(var dl=1; dl<P && !p; dl++){
+          if(j-dl>=0 && !_fotoEnExtra(kk, libres[j-dl].src)) p=libres[j-dl];
+          else if(j+dl<P && !_fotoEnExtra(kk, libres[j+dl].src)) p=libres[j+dl];
+        }
+        if(!p) return;
+      }
       out[kk]={src:p.src, cr:p.cr, pie:p.pie||''};
     });
     return out;
