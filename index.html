@@ -3000,15 +3000,28 @@ footer .pie-explora a:hover{ color:var(--gold-hi,var(--gold-hi)); }
     var ps=historiaParrafos(band.history);
     return ps.slice(0,2).join('');
   }
+  /* 03/12/2026 (Jorge, Nirvana): la foto de cabecera de la ficha de artista no puede
+     repetir una de las fotos de su biografia (BANDS[slug].fotos). Se elige la primera
+     `bandphoto` de sus discos que no este en el cuerpo; si todas lo estan, se usa la
+     primera y openArtistFicha quita esa del cuerpo. Se compara con _nomFoto. */
   function fotoDeArtista(slug){
     if(typeof DEEP==='undefined') return null;
+    var band=(typeof BANDS!=='undefined')?BANDS[slug]:null;
+    var cuerpo=((band&&band.fotos)||[]).map(function(f){ return _nomFotoX(f&&(f.src||f.url)); });
+    var primera=null;
     for(var k in DEEP){
       if(k.indexOf(slug+'::')!==0) continue;
       var d=DEEP[k];
-      if(d.bandphoto && d.bandphoto.src) return d.bandphoto;
+      if(d.bandphoto && d.bandphoto.src){
+        if(!primera) primera=d.bandphoto;
+        if(cuerpo.indexOf(_nomFotoX(d.bandphoto.src))<0) return d.bandphoto;
+      }
     }
-    return null;
+    return primera;
   }
+  /* Igual que _nomFoto pero respetando mayusculas (en Commons «Fiona_apple.jpg» y «Fiona_Apple.jpg» son fotos distintas; solo la primera letra da igual). */
+  function _nomFotoX(u){ var s=String(u||'').split('?')[0].split('/').pop();
+    try{ s=decodeURIComponent(s); }catch(e){} s=s.replace(/ /g,'_'); return s.charAt(0).toUpperCase()+s.slice(1); }
   /* Foto de «La banda / El intérprete» en cada ficha de disco: VARIA entre los discos
      del mismo artista (acordado con Jorge el 24/09/2026). Reserva de fotos = las fotos
      verificadas de la biografia (BANDS[slug].fotos, con su año en el pie) + las
@@ -3149,7 +3162,7 @@ footer .pie-explora a:hover{ color:var(--gold-hi,var(--gold-hi)); }
     function sec(lbl,ttl,body){ return '<section><p class="seclabel">'+esc(lbl)+'</p><h3 class="sec">'+esc(ttl)+'</h3>'+body+'</section>'; }
     var main='';
     if(ps.length){ main+='<div class="lede-row"><p class="drop">'+ps[0].replace(/^<p[^>]*>/,'').replace(/<\/p>$/,'')+'</p></div>'; }
-    if(ps.length>1){ main+=sec(band.kind||'El grupo', band.title||('Historia de '+(band.artist||nombre)), tejeHistoria(ps.slice(1), band, 1)); }
+    if(ps.length>1){ var _cab=(fp&&fp.src)?_nomFotoX(fp.src):'', bandCuerpo=band; if(_cab && band.fotos){ bandCuerpo=Object.assign({}, band, {fotos: band.fotos.filter(function(f){ return _nomFotoX(f&&(f.src||f.url))!==_cab; })}); } main+=sec(band.kind||'El grupo', band.title||('Historia de '+(band.artist||nombre)), tejeHistoria(ps.slice(1), bandCuerpo, 1)); }
     if(band.discog && band.discog.length){
       var dl='<ul class="discog">'+band.discog.map(function(x){
         return '<li class="seldisc" data-artist="'+esc(band.artist||nombre)+'" data-album="'+esc(x[1])+'" data-year="'+esc(String(x[0]))+'" data-note="'+esc(x[2]||'')+'">'+
