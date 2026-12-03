@@ -665,7 +665,7 @@
   .bar{ display:grid; grid-template-columns:130px 1fr 44px; align-items:center; gap:14px; }
   .bar .cty{ font-size:15px; color:var(--bone); }
   .bar .track{ height:9px; border-radius:999px; background:var(--ground-3); overflow:hidden; border:1px solid var(--line-2); }
-  .bar .fill{ height:100%; border-radius:999px; background:linear-gradient(90deg,var(--gold),var(--gold-hi)); }
+  .bar .fill{ display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,var(--gold),var(--gold-hi)); }
   .bar.peak .fill{ background:linear-gradient(90deg,var(--cinnabar-dim),var(--cinnabar)); }
   .bar .pos{ font-family:var(--mono); font-size:13px; color:var(--sage); text-align:right; font-variant-numeric:tabular-nums; }
   .bar.peak .pos{ color:var(--cinnabar); }
@@ -10089,7 +10089,7 @@ footer .pie-explora a:hover{ color:var(--gold-hi,var(--gold-hi)); }
     var people='<ul class="people">'+d.personnel.map(function(p){ return '<li><span class="who">'+esc(p[0])+'</span><span class="what">'+esc(p[1])+'</span></li>'; }).join('')+'</ul>';
     /* data-tk permite marcar en negrita el corte que está sonando ahora mismo. */
     var tracks='<div class="sides"><div class="side"><ol>'+d.tracks.map(function(t){ return '<li data-tk="'+esc(_nrm(t))+'"><span class="tk">'+esc(t)+'</span></li>'; }).join('')+'</ol></div></div>';
-    var charts=(d.charts&&d.charts.length)?('<div class="charts'+(d.charts.length>6?' dos" style="--filas:'+Math.ceil(d.charts.length/2):'')+'">'+d.charts.map(function(c){ var w=Math.max(6,(51-c[1])/50*100); return '<div class="bar'+(c[1]===1?' peak':'')+'"><span class="cty">'+esc(c[0])+'</span><span class="track"><span class="fill" style="width:'+w.toFixed(1)+'%"></span></span><span class="pos">#'+c[1]+'</span></div>'; }).join('')+'</div><p class="chart-note">La barra crece cuanto más alto fue el puesto.</p>'):'<p class="chart-note">'+(d.chartsNote||'No consta su puesto en las listas de éxitos.')+'</p>';
+    var charts=(d.charts&&d.charts.length)?('<div class="charts'+(d.charts.length>6?' dos" style="--filas:'+Math.ceil(d.charts.length/2):'')+'">'+d.charts.map(function(c){ var w=Math.max(6,100*(1-Math.log(Math.max(1,c[1]))/Math.log(101))); return '<div class="bar'+(c[1]===1?' peak':'')+'"><span class="cty">'+esc(c[0])+'</span><span class="track"><span class="fill" style="width:'+w.toFixed(1)+'%"></span></span><span class="pos">#'+c[1]+'</span></div>'; }).join('')+'</div><p class="chart-note">La barra crece cuanto más alto fue el puesto.</p>'):'<p class="chart-note">'+(d.chartsNote||'No consta su puesto en las listas de éxitos.')+'</p>';
     function photosSec(arr,ttl,intro){
       var figs=arr.map(function(p){
         return '<figure class="photo"><img src="'+p.src+'" alt="'+esc(p.alt||'')+'" loading="lazy" referrerpolicy="no-referrer">'+
