@@ -5,21 +5,21 @@
 <meta name='impact-site-verification' value='8bdab889-8510-4571-bf17-e507dc77f092'>
 <script>(function(){var S,L;try{S=sessionStorage;L=localStorage;var q=new URLSearchParams(location.search);if(q.get("casa")==="1")L.setItem("carab_casa","1");if(q.get("casa")==="0")L.removeItem("carab_casa");var o=q.get("utm_source");if(!o&&document.referrer){var h=new URL(document.referrer).hostname.replace(/^www\./,"");if(h&&!/(^|\.)contraportada\.(es|pages\.dev)$/.test(h))o=h;}if(o)S.setItem("carab_origen",o.toLowerCase().replace(/[^a-z0-9._-]/g,"").slice(0,40));}catch(e){}window._carabCasa=function(){try{return L.getItem("carab_casa")==="1"}catch(e){return false}};window._carabOrigen=function(){try{return S.getItem("carab_origen")||"directo"}catch(e){return "directo"}};})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contraportada · La historia musical que hay detrás de cada disco</title>
-<meta name="description" content="Créditos, estudio, anécdotas y gira de cada disco, con su carátula real y su reproductor. Y la historia completa de cada artista, con fotos y citas.">
+<title>Contraportada · Tu colección de discos, con la historia de cada uno</title>
+<meta name="description" content="Guarda tus vinilos y CD en tu estante y descubre la historia de cada disco: quién tocó, dónde se grabó, las anécdotas de la grabación y sus conciertos en España. Gratis.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://contraportada.es/">
 <link rel="icon" href="/marca/favicon.svg" type="image/svg+xml"><link rel="icon" href="/marca/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/marca/icono-180.png">
 <meta property="og:site_name" content="Contraportada">
-<meta property="og:title" content="Contraportada · La historia musical que hay detrás de cada disco">
-<meta property="og:description" content="Escucha por delante, lee por detrás. Quién tocó, dónde se grabó y qué pasó en la gira; y la historia de cada artista, con fotos y citas.">
+<meta property="og:title" content="Contraportada · Tu colección de discos, con la historia de cada uno">
+<meta property="og:description" content="Guarda tus vinilos y CD en tu estante y descubre la historia de cada disco: quién tocó, dónde se grabó, las anécdotas de la grabación y sus conciertos en España. Gratis.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://contraportada.es/">
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"WebSite","@id":"https://contraportada.es/#sitio","name":"Contraportada","alternateName":"Contraportada · Fonoteca","url":"https://contraportada.es/","inLanguage":"es-ES","description":"La historia musical que hay detrás de cada disco: créditos, estudio, grabación, gira y memorabilia real, más la historia completa de cada artista.","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://contraportada.es/?q={search_term_string}"},"query-input":"required name=search_term_string"}},
+ {"@type":"WebSite","@id":"https://contraportada.es/#sitio","name":"Contraportada","alternateName":"Contraportada · Fonoteca","url":"https://contraportada.es/","inLanguage":"es-ES","description":"Tu colección de discos con la historia de cada uno: guarda tus vinilos y CD en tu estante y lee sus créditos, estudio, grabación, anécdotas y gira, más la historia completa de cada artista.","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://contraportada.es/?q={search_term_string}"},"query-input":"required name=search_term_string"}},
  {"@type":"CollectionPage","@id":"https://contraportada.es/#catalogo","url":"https://contraportada.es/","name":"Índice de discos","isPartOf":{"@id":"https://contraportada.es/#sitio"},"about":{"@type":"Thing","name":"Música grabada"}}
 ]}
 </script>
@@ -722,6 +722,37 @@
   ul.gira .gt{ font-family:var(--mono); font-weight:700; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--bone); text-decoration:none; border:2px solid var(--bone); padding:7px 12px; white-space:nowrap; }
   ul.gira .gt:hover, ul.gira .gt:focus-visible{ background:var(--cinnabar); border-color:var(--cinnabar); color:var(--ground); }
   ul.gira .gsin, ul.gira .gaf{ font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--sage-dim); }
+  /* estante-coleccion-101226 */
+  .hero .ec-pasos{ list-style:none; display:flex; flex-wrap:wrap; gap:8px 22px; padding:0; margin:14px 0 0; font-size:15px; }
+  .hero .ec-pasos li{ display:flex; align-items:baseline; gap:6px; }
+  .hero .ec-pasos li+li::before{ content:'→'; color:var(--gold); margin-right:8px; }
+  .hero .ec-acc{ display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 6px; }
+  .hero .ec-acc .btn{ transition:transform 160ms cubic-bezier(0.23,1,0.32,1); }
+  .hero .ec-acc .btn:active{ transform:scale(0.97); }
+  .hero .ec-vivo{ font-size:13.5px; opacity:.85; margin:6px 0 14px; }
+  .ec-busca #q{ outline:3px solid var(--gold); outline-offset:2px; }
+  .fmt.ec-pulso{ outline:3px solid var(--gold); outline-offset:6px; transition:outline-color 600ms cubic-bezier(0.23,1,0.32,1); }
+  .ec-aviso{ position:fixed; left:50%; bottom:22px; transform:translateX(-50%); z-index:90; max-width:min(92vw,520px); background:var(--ink,#1d1a16); color:var(--ground,#f4efe6); padding:12px 16px; font-size:14px; line-height:1.4; border-radius:6px; }
+  #ecDlg{ border:0; padding:22px; max-width:min(92vw,480px); border-radius:8px; }
+  #ecDlg::backdrop{ background:rgba(0,0,0,.45); }
+  #ecDlg h3{ margin:0 0 8px; } #ecDlg p{ margin:0 0 12px; font-size:14px; }
+  #ecDlg input{ width:100%; box-sizing:border-box; padding:10px; font:inherit; margin:0 0 12px; }
+  #ecDlg .ec-url{ font-family:var(--mono); font-size:12px; word-break:break-all; background:rgba(0,0,0,.05); padding:8px; margin:0 0 12px; max-height:90px; overflow:auto; }
+  #ecDlg .ec-bt{ display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; }
+  #ecVer{ position:fixed; inset:0; z-index:80; overflow:auto; background:var(--ground,#f4efe6); }
+  #ecVer .ec-in{ max-width:1100px; margin:0 auto; padding:28px 18px 60px; }
+  #ecVer h1{ margin:6px 0 6px; } #ecVer .ec-sub{ margin:0 0 18px; }
+  #ecVer .ec-reja{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:18px; }
+  #ecVer .ec-d{ display:flex; flex-direction:column; gap:4px; }
+  #ecVer .ec-d img, #ecVer .ec-d .ec-sin{ width:100%; aspect-ratio:1; object-fit:cover; background:rgba(0,0,0,.08); display:block; }
+  #ecVer .ec-d .ec-sin{ display:flex; align-items:center; justify-content:center; font-weight:800; font-size:28px; opacity:.5; }
+  #ecVer .ec-a{ font-size:12px; opacity:.8; } #ecVer .ec-t{ font-weight:700; line-height:1.2; }
+  #ecVer .ec-f{ font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; opacity:.75; }
+  #ecVer .ec-d button{ align-self:flex-start; background:none; border:0; padding:0; font:inherit; font-size:13px; text-decoration:underline; cursor:pointer; }
+  #ecVer .ec-cta{ margin:30px 0 0; padding:18px; border:2px solid var(--gold); }
+  #ecVer .ec-cta p{ margin:0 0 12px; }
+  @media (max-width:560px){ .hero .ec-pasos{ flex-direction:column; gap:4px; } .hero .ec-acc .btn{ flex:1 1 100%; text-align:center; } }
+  @media (prefers-reduced-motion: reduce){ .hero .ec-acc .btn, .fmt.ec-pulso{ transition:none; } }
   /* vendedor2-101226 */ ul.gira li.gafi{ border-left:3px solid var(--gold); padding-left:10px; background:linear-gradient(90deg,rgba(200,162,76,.08),transparent 60%); } ul.gira .gt.gt2{ border-width:1px; font-weight:400; opacity:.9; }
   .gnota{ font-family:var(--mono); font-size:11px; color:var(--sage-dim); margin:10px 0 0; }
   /* Portada: «Artistas en gira» y «Merchan del día» (27/10/2026) */
@@ -1335,9 +1366,11 @@ footer .pie-explora a:hover{ color:var(--gold-hi,var(--gold-hi)); }
 <main id="library" class="view active">
   <div class="wrap">
     <section class="hero">
-      <p class="eyebrow">Sala de escucha</p>
-      <h1 class="long">Escucha por delante,<br><span class="dos">lee por detrás</span></h1>
-      <p class="lede"><b>¿Falta un disco?</b> Añádelo a tu estante y pide su ficha completa. Créditos, estudio, anécdotas y gira de cada disco, con su carátula real y su reproductor.</p>
+      <h1 class="long">Tus discos,<br><span class="dos">con su historia</span></h1>
+      <p class="lede">Guarda en tu estante los vinilos y CD que tienes y ábrelos por detrás: quién tocó, en qué estudio se grabó, qué pasó durante la grabación y si el grupo toca cerca de ti.</p>
+      <ol class="ec-pasos" aria-label="Cómo funciona el estante"><li><b>Busca</b> un disco tuyo</li><li><b>Márcalo</b> en vinilo o CD</li><li><b>Léelo</b> por detrás</li></ol>
+      <div class="ec-acc"><button type="button" class="btn lleno ec-empieza" onclick="window.ecEmpieza&&ecEmpieza()">Empieza tu estante</button><button type="button" class="btn ec-ejemplo" onclick="window.ecEjemplo&&ecEjemplo()">Ver un ejemplo</button></div>
+      <p class="ec-vivo" id="ecVivo">Gratis. Sin cuenta se guarda en este navegador; con Google, en tu cuenta.</p>
       <div class="shelfhero" id="shelfhero" role="img" aria-label="Una balda de estantería de madera llena de discos puestos de canto">
         <img class="sh-photo" src="assets/estante.jpg" width="1400" height="593" alt="" loading="eager" decoding="async" onerror="this.closest('.shelfhero').remove();">
         <div class="sh-glow"></div>
@@ -1365,6 +1398,7 @@ footer .pie-explora a:hover{ color:var(--gold-hi,var(--gold-hi)); }
           <option value="apple">Apple</option>
         </select></span>
       <button type="button" class="btn lleno" onclick="showView('anadir')">＋ Añadir disco</button>
+      <button type="button" class="btn ec-comparte" onclick="window.ecComparte&&ecComparte()">Compartir mi estante</button>
       <span class="tbcount" id="count" hidden></span>
     </div>
 
@@ -2616,6 +2650,7 @@ footer .pie-explora a:hover{ color:var(--gold-hi,var(--gold-hi)); }
   }
   function abreDesdeRuta(){
     var _h=location.hash||'';
+    if(/^#\/estante\//.test(_h)) return true; /* estante-coleccion-101226 */
     var _v=_vistaDeRuta(_h);
     if(_v){ window._sinRuta=true; try{ if(_v==='coleccion') verColeccion(); else showView(_v); }catch(e){} window._sinRuta=false; return true; }
     if(!_h){ window._sinRuta=true; try{ volverAlEstante(); }catch(e){} window._sinRuta=false; return true; }
@@ -2635,6 +2670,125 @@ footer .pie-explora a:hover{ color:var(--gold-hi,var(--gold-hi)); }
     return false;
   }
   window.addEventListener('hashchange', function(){ if(!_hashProp) abreDesdeRuta(); });
+  /* estante-coleccion-101226 (Jorge, 10/12/2026): el estante como idea de la web. */
+  (function(){
+    function nfmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); }
+    function aviso(t, ms){ try{ var v=document.querySelector('.ec-aviso'); if(v) v.remove(); var a=document.createElement('div'); a.className='ec-aviso'; a.setAttribute('role','status'); a.textContent=t; document.body.appendChild(a); setTimeout(function(){ a.remove(); }, ms||6000); }catch(e){} }
+    window.ecEmpieza=function(){
+      try{ if(window.location.hash){ history.replaceState(null,'',location.pathname); } }catch(e){}
+      var q=document.getElementById('q'); if(!q) return;
+      q.scrollIntoView({block:'center', behavior:'smooth'}); setTimeout(function(){ q.focus(); }, 250);
+      document.body.classList.add('ec-busca'); setTimeout(function(){ document.body.classList.remove('ec-busca'); }, 2600);
+      aviso('Escribe el artista o el disco que tienes. Al abrir su ficha, marca si lo tienes en vinilo o CD y quedará en tu estante.', 7000);
+    };
+    window.ecEjemplo=function(){
+      var k=(typeof DEEP!=='undefined' && DEEP['nirvana::nevermind']) ? 'nirvana::nevermind' : (typeof DEEP!=='undefined' ? Object.keys(DEEP)[0] : null);
+      if(k){ window._backView='library'; openDeepFicha(k); }
+    };
+    /* cifra viva: las fichas completas que hay (DEEP) */
+    function pintaVivo(){
+      var el=document.getElementById('ecVivo'); if(!el || typeof DEEP==='undefined') return;
+      var n=Object.keys(DEEP).length; if(!n) return;
+      el.innerHTML='<b>'+nfmt(n)+' discos</b> con su historia completa, y cada semana hay más. Gratis: sin cuenta se guarda en este navegador; con Google, en tu cuenta.';
+    }
+    /* ── compartir el estante: la lista de discos va comprimida en la propia dirección ── */
+    function b64u(bytes){ var s=''; for(var i=0;i<bytes.length;i++) s+=String.fromCharCode(bytes[i]); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+    function deb64u(t){ t=t.replace(/-/g,'+').replace(/_/g,'/'); while(t.length%4) t+='='; var s=atob(t), b=new Uint8Array(s.length); for(var i=0;i<s.length;i++) b[i]=s.charCodeAt(i); return b; }
+    function comprime(txt){
+      var bytes=new TextEncoder().encode(txt);
+      if(typeof CompressionStream==='undefined') return Promise.resolve('j'+b64u(bytes));
+      var cs=new CompressionStream('deflate-raw'), w=cs.writable.getWriter(); w.write(bytes); w.close();
+      return new Response(cs.readable).arrayBuffer().then(function(ab){ return 'z'+b64u(new Uint8Array(ab)); });
+    }
+    function descomprime(t){
+      var tipo=t.charAt(0), bytes=deb64u(t.slice(1));
+      if(tipo==='j') return Promise.resolve(new TextDecoder().decode(bytes));
+      var ds=new DecompressionStream('deflate-raw'), w=ds.writable.getWriter(); w.write(bytes); w.close();
+      return new Response(ds.readable).text();
+    }
+    function misDiscos(){
+      var arr=[]; try{ arr=load(); }catch(e){}
+      var vistos={}, out=[];
+      arr.forEach(function(d){
+        var k=((d.artist||'')+'|'+(d.title||'')).toLowerCase(); if(vistos[k]) return; vistos[k]=1;
+        var fid=d.id || ('q-'+slugify((d.artist||'')+'-'+(d.title||''))), f=[];
+        try{ f=discFormats(fid); }catch(e){}
+        out.push([d.artist||'', d.title||'', String(d.year||''), f.join(',')]);
+      });
+      return out.slice(0,500);
+    }
+    function dialogo(){
+      var d=document.getElementById('ecDlg'); if(d) return d;
+      d=document.createElement('dialog'); d.id='ecDlg';
+      d.innerHTML='<h3>Compartir mi estante</h3><p>Se crea un enlace con la lista de tus discos. Quien lo abra verá tu estante (solo los discos y el formato); no lleva tu correo ni tu cuenta.</p>'+
+        '<label for="ecNom">Tu nombre (opcional)</label><input id="ecNom" maxlength="40" autocomplete="nickname" placeholder="Por ejemplo: Jorge">'+
+        '<div class="ec-url" id="ecUrl" hidden></div><div class="ec-bt"><button type="button" class="btn" id="ecCierra">Cerrar</button><button type="button" class="btn lleno" id="ecHaz">Crear el enlace</button></div>';
+      document.body.appendChild(d);
+      d.querySelector('#ecCierra').onclick=function(){ d.close(); };
+      d.querySelector('#ecHaz').onclick=function(){
+        var lista=misDiscos(), nom=(d.querySelector('#ecNom').value||'').trim().slice(0,40);
+        comprime(JSON.stringify({v:1, n:nom, d:lista})).then(function(t){
+          var url=location.origin+'/#/estante/'+t, box=d.querySelector('#ecUrl');
+          box.hidden=false; box.textContent=url;
+          var bt=d.querySelector('#ecHaz');
+          if(navigator.share){ bt.textContent='Compartir'; bt.onclick=function(){ navigator.share({title:(nom?'El estante de '+nom:'Mi estante')+' · Contraportada', text:'Mis discos, con la historia de cada uno', url:url}).catch(function(){}); }; }
+          else { bt.textContent='Copiar el enlace'; bt.onclick=function(){ try{ navigator.clipboard.writeText(url).then(function(){ bt.textContent='Copiado'; }).catch(function(){ bt.textContent='Selecciona y copia el enlace'; }); }catch(e){} }; }
+          try{ if(navigator.clipboard) navigator.clipboard.writeText(url).catch(function(){}); }catch(e){}
+        }).catch(function(){ aviso('No se ha podido crear el enlace en este navegador.'); });
+      };
+      return d;
+    }
+    window.ecComparte=function(){
+      if(!misDiscos().length){ aviso('Tu estante está vacío: busca un disco tuyo, ábrelo y marca si lo tienes en vinilo o CD.', 7000); return; }
+      var d=dialogo(); d.querySelector('#ecUrl').hidden=true; var bt=d.querySelector('#ecHaz'); bt.textContent='Crear el enlace';
+      if(d.showModal) d.showModal(); else d.setAttribute('open','');
+    };
+    function cierraVer(){ var v=document.getElementById('ecVer'); if(v) v.remove(); document.documentElement.style.overflow=''; }
+    window.ecVerEstante=function(t){
+      descomprime(t).then(function(txt){
+        var o=JSON.parse(txt), l=(o && o.d)||[], nom=((o && o.n)||'').slice(0,40);
+        cierraVer();
+        var v=document.createElement('div'); v.id='ecVer'; v.setAttribute('role','dialog'); v.setAttribute('aria-label', nom?'El estante de '+nom:'Un estante compartido');
+        var tarjetas=l.map(function(x){
+          var dk=null; try{ dk=findDeepKeyForDisc({artist:x[0], title:x[1], album:x[1]}); }catch(e){}
+          var deep=(dk && typeof DEEP!=='undefined') ? DEEP[dk] : null, cov=deep && deep.coverUrl;
+          var fm=String(x[3]||'').split(',').filter(Boolean).map(function(f){ return {vinilo:'Vinilo', cd:'CD', single:'EP', spotify:'Spotify', apple:'Apple'}[f]||f; }).join(' · ');
+          return '<div class="ec-d">'+(cov?'<img src="'+esc(cov)+'" alt="Portada de '+esc(x[1])+', de '+esc(x[0])+'" loading="lazy" referrerpolicy="no-referrer">':'<div class="ec-sin" aria-hidden="true">'+esc((x[0]||'?').charAt(0))+'</div>')+
+            '<div class="ec-a">'+esc(x[0])+(x[2]?' · '+esc(x[2]):'')+'</div><div class="ec-t">'+esc(x[1])+'</div>'+(fm?'<div class="ec-f">'+esc(fm)+'</div>':'')+
+            (dk?'<button type="button" data-k="'+esc(dk)+'">Leer su historia →</button>':'')+'</div>';
+        }).join('');
+        v.innerHTML='<div class="ec-in"><p><button type="button" class="btn" id="ecVerCierra">← Ir a Contraportada</button></p>'+
+          '<h1>'+(nom?'El estante de '+esc(nom):'Un estante de discos')+'</h1><p class="ec-sub">'+l.length+' disco'+(l.length===1?'':'s')+', con la historia de cada uno.</p>'+
+          '<div class="ec-reja">'+tarjetas+'</div>'+
+          '<div class="ec-cta"><p><b>¿Tienes discos en casa?</b> Monta tu estante en un minuto: busca tus vinilos y CD y lee cómo se grabó cada uno. Gratis.</p><button type="button" class="btn lleno" id="ecVerEmpieza">Empieza tu estante</button></div></div>';
+        document.body.appendChild(v); document.documentElement.style.overflow='hidden'; v.scrollTop=0;
+        v.addEventListener('click', function(ev){
+          var b=ev.target.closest ? ev.target.closest('button') : null; if(!b) return;
+          if(b.id==='ecVerCierra'){ cierraVer(); try{ history.replaceState(null,'',location.pathname); }catch(e){} try{ volverAlEstante(); }catch(e){} }
+          else if(b.id==='ecVerEmpieza'){ cierraVer(); try{ history.replaceState(null,'',location.pathname); }catch(e){} try{ volverAlEstante(); }catch(e){} ecEmpieza(); }
+          else if(b.getAttribute('data-k')){ cierraVer(); window._backView='library'; openDeepFicha(b.getAttribute('data-k')); }
+        });
+        try{ document.title=(nom?'El estante de '+nom:'Un estante de discos')+' · Contraportada'; }catch(e){}
+      }).catch(function(){ aviso('Este enlace de estante no se puede leer (puede estar cortado).'); });
+    };
+    /* ── ?tengo=1#/disco/…: llevar a «Mi ejemplar · marca lo que tienes» ── */
+    function tengo(){
+      var qs=new URLSearchParams(location.search); if(!qs.has('tengo')) return;
+      try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){}
+      var n=0, t=setInterval(function(){
+        n++; var b=document.getElementById('df-vinilo'), box=b && b.closest('.fmt'), vista=document.getElementById('deepficha');
+        if(box && vista && vista.classList.contains('active')){
+          clearInterval(t); box.scrollIntoView({block:'center', behavior:'smooth'}); box.classList.add('ec-pulso');
+          setTimeout(function(){ box.classList.remove('ec-pulso'); }, 4000);
+          aviso('Marca si lo tienes en vinilo o CD: se guarda en tu estante y lo tendrás siempre con su historia.', 7000);
+        }
+        if(n>40) clearInterval(t);
+      }, 250);
+    }
+    function arranca(){ pintaVivo(); tengo(); try{ if(new URLSearchParams(location.search).has('empieza')){ history.replaceState(null,'',location.pathname); setTimeout(ecEmpieza, 600); } }catch(e){} var m=(location.hash||'').match(/^#\/estante\/(.+)$/); if(m) ecVerEstante(m[1]); }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', arranca); else setTimeout(arranca, 0);
+    window.addEventListener('hashchange', function(){ var m=(location.hash||'').match(/^#\/estante\/(.+)$/); if(m) ecVerEstante(m[1]); });
+  })();
   function _base(s){ return String(s||'').replace(/[\(\[].*$/,'').trim(); }
   function itunesAlbumId(artist, album, cb){
     var key=_nrm(artist)+'|'+_nrm(album);

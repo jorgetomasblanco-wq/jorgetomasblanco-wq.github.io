@@ -168,3 +168,9 @@ details.pers[open] summary h2::after{content:" −"}
 ul.gira li.gafi{ border-left:3px solid var(--gold); padding-left:10px; background:linear-gradient(90deg,rgba(200,162,76,.08),transparent 60%); }
 ul.gira .gt.gt2{ border-width:1px; font-weight:400; opacity:.9; }
 section.gira.gdest{ border-color:var(--gold); }
+/* 10/12/2026 (Jorge): la llamada del estante en las fichas de disco */
+.tengo{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin:16px 0 4px; padding:14px 16px; border:2px solid var(--gold); background:rgba(200,162,76,.07); }
+.tengo p{ flex:1 1 260px; margin:0; font-size:15px; line-height:1.45; }
+.tengo .abrir{ margin:0; }
+.abrir.lleno{ background:var(--gold); border-color:var(--gold); color:var(--ground); }
+.abrir.lleno:hover{ background:var(--bone); border-color:var(--bone); }
