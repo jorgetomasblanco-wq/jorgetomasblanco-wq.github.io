@@ -722,6 +722,7 @@
   ul.gira .gt{ font-family:var(--mono); font-weight:700; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--bone); text-decoration:none; border:2px solid var(--bone); padding:7px 12px; white-space:nowrap; }
   ul.gira .gt:hover, ul.gira .gt:focus-visible{ background:var(--cinnabar); border-color:var(--cinnabar); color:var(--ground); }
   ul.gira .gsin, ul.gira .gaf{ font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--sage-dim); }
+  /* vendedor2-101226 */ ul.gira li.gafi{ border-left:3px solid var(--gold); padding-left:10px; background:linear-gradient(90deg,rgba(200,162,76,.08),transparent 60%); } ul.gira .gt.gt2{ border-width:1px; font-weight:400; opacity:.9; }
   .gnota{ font-family:var(--mono); font-size:11px; color:var(--sage-dim); margin:10px 0 0; }
   /* Portada: «Artistas en gira» y «Merchan del día» (27/10/2026) */
   #lat-gira, #lat-merch{ margin-top:30px; }
@@ -3219,6 +3220,7 @@ footer .pie-explora a:hover{ color:var(--gold-hi,var(--gold-hi)); }
      Casilla a la derecha: «Asistiré» (futuro) o «Asistí» (pasado). Con cuenta, tabla `asistencias` (RLS, cada
      usuario solo la suya); sin cuenta, en este navegador (carab_asist_v1), y se sube a la cuenta al entrar. */
   var _ASIS={ids:{}, cuenta:false}, _ASKEY='carab_asist_v1', _GIRAS_TODAS={};
+  /* vendedor2-101226 */ var _G2=null; function _g2Carga(){ if(_G2) return Promise.resolve(_G2); return fetch('/giras2.json',{cache:'no-cache'}).then(function(r){ return r.ok? r.json(): {}; }).then(function(j){ _G2=j||{}; return _G2; }).catch(function(){ _G2={}; return _G2; }); }
   function _asisLocal(){ try{ return JSON.parse(localStorage.getItem(_ASKEY)||'[]')||[]; }catch(e){ return []; } }
   function _asisGuardaLocal(l){ try{ if(l.length) localStorage.setItem(_ASKEY, JSON.stringify(l)); else localStorage.removeItem(_ASKEY); }catch(e){} }
   function _asisTestigo(){ try{ return (typeof window._carabTestigo==='function') ? window._carabTestigo() : Promise.resolve(null); }catch(e){ return Promise.resolve(null); } }
@@ -3254,9 +3256,11 @@ footer .pie-explora a:hover{ color:var(--gold-hi,var(--gold-hi)); }
       if(!pasado) btn = g.url_entradas
           ? '<a class="gt" href="'+esc(g.url_entradas)+'" target="_blank" rel="'+(g.afiliado?'sponsored noopener':'nofollow noopener')+'"'+(g.id?' data-clic="gira:'+g.id+'"':'')+'>Entradas'+(g.vendedor?' en '+esc(g.vendedor):'')+' →</a>'+(g.afiliado?'<span class="gaf">enlace de afiliado</span>':'')
           : '<span class="gsin">entradas aún sin enlace</span>';
+      var _v2=(_G2 && g.id) ? _G2[g.id] : null; /* vendedor2-101226 */
+      if(!pasado && g.url_entradas && _v2) btn+='<a class="gt gt2" href="'+esc(_v2[0])+'" target="_blank" rel="'+(_v2[2]?'sponsored noopener':'nofollow noopener')+'">También en '+esc(_v2[1]||'otra venta')+' →</a>'+(_v2[2]?'<span class="gaf">enlace de afiliado</span>':'');
       var on=!!_ASIS.ids[+g.id];
       var chk=g.id?'<label class="asis'+(on?' on':'')+'"><input type="checkbox" data-g="'+(+g.id)+'"'+(on?' checked':'')+'> '+(pasado?'Asistí':'Asistiré')+'</label>':'';
-      return '<li class="ca"><time datetime="'+esc(g.fecha)+'">'+cuando+'</time><span class="gl"><b>'+esc(g.ciudad)+'</b> · '+(g.recinto?esc(g.recinto):'recinto por confirmar')+'</span>'+btn+chk+'</li>';
+      return '<li class="ca'+((!pasado && (g.afiliado || (_v2 && _v2[2])))?' gafi':'')+'"><time datetime="'+esc(g.fecha)+'">'+cuando+'</time><span class="gl"><b>'+esc(g.ciudad)+'</b> · '+(g.recinto?esc(g.recinto):'recinto por confirmar')+'</span>'+btn+chk+'</li>';
     }
     function pinta(l){
       if(window._arSlug!==slug) return;
@@ -3286,7 +3290,7 @@ footer .pie-explora a:hover{ color:var(--gold-hi,var(--gold-hi)); }
       fetch(CARAB_SUPABASE.url+'/rest/v1/giras?select=id,fecha,ciudad,recinto,gira,url_entradas,vendedor,afiliado&artista_slug=eq.'+encodeURIComponent(slug)+'&estado=neq.cancelada&order=fecha.asc',
         {headers:{apikey:CARAB_SUPABASE.anonKey, Authorization:'Bearer '+CARAB_SUPABASE.anonKey}})
         .then(function(r){ return r.ok? r.json(): []; }).then(function(l){ _GIRAS_TODAS[slug]=l||[]; return _GIRAS_TODAS[slug]; }).catch(function(){ return []; });
-    try{ Promise.all([pg, asisCarga()]).then(function(r){ pinta(r[0]); }); }catch(e){}
+    try{ Promise.all([pg, asisCarga(), _g2Carga()]).then(function(r){ pinta(r[0]); }); }catch(e){}
   };
   /* Merchandising oficial y recuento de clics (07/10/2026, orden de Jorge). Tabla `merchandising` (lectura pública). */
   /* Orden de enlaces (10/10/2026, Jorge): afiliación primero, luego directo; como mucho 2. */
