@@ -174,3 +174,5 @@ section.gira.gdest{ border-color:var(--gold); }
 .tengo .abrir{ margin:0; }
 .abrir.lleno{ background:var(--gold); border-color:var(--gold); color:var(--ground); }
 .abrir.lleno:hover{ background:var(--bone); border-color:var(--bone); }
+/* 18/12/2026 (Jorge): en el móvil, los botones «Ver en …» con nombre largo se salían del recuadro (nowrap) */
+ul.gira .gt{ max-width:100%; box-sizing:border-box; white-space:normal; overflow-wrap:break-word; line-height:1.45; }
